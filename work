@@ -1,2 +1,7 @@
 import pandas as pd 
 import files
+uploaded = files.upload
+df['percentage'] = (df[score_made] / df[max_score]) * 100
+finished_work = df.dropna(subset=[score_made])
+upcoming = df[dfscore_made].isna()]
+
