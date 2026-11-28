@@ -1,7 +1,18 @@
 import pandas as pd 
 import files
 uploaded = files.upload
-df['percentage'] = (df[score_made] / df[max_score]) * 100
-finished_work = df.dropna(subset=[score_made])
-upcoming = df[dfscore_made].isna()]
+df['percentage'] = (df['score_made'] / df['max_score']) * 100
+finished_work = df.dropna(subset=['score_made'])
+upcoming = df[df['score_made'].isna()]
+current_wieghted_score = (finished_work['percentage'] *finished_work['weight']).sum
+finished_work_weight = finished_work['weight'].sum
+upcoming_weight = upcoming['weight'].sum
+
+current_grade = current_wieghted_score / finished_work_weight
+print(f"current grade: {current_grade:.2f}%")
+print(f"weight remaining: {upcoming_weight * 100:.0f}%")
+
+
+
+
 
