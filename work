@@ -1,4 +1,6 @@
+#   it  suppose  class grade calcuator
 import pandas as pd 
+# this where csv  file is being read and  build list of grades  or blank grade to be graded
 df = pd.read_csv('grade.csv')
 df['percentage'] = (df['score_made'] / df['max_score']) * 100
 finished_work = df.dropna(subset=['score_made'])
@@ -6,11 +8,11 @@ upcoming = df[df['score_made'].isna()]
 current_weighted_score = (finished_work['percentage'] *finished_work['weight']).sum()
 finished_work_weight = finished_work['weight'].sum()
 upcoming_weight = upcoming['weight'].sum()
-
+# this  doing  calcation for  grade
 current_grade = current_weighted_score / finished_work_weight
 print(f"current grade: {current_grade:.2f}%")
 print(f"weight remaining: {upcoming_weight * 100:.0f}%")
-
+# this   check the upcomeing grade  how  affect what  need  do  to pass
 def check_target(target, current_grade, upcoming_weight):
  if  upcoming_weight  > 0:
       needed_avg = (target - current_weighted_score) / upcoming_weight
