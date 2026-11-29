@@ -1,16 +1,26 @@
 import pandas as pd 
-import files
-uploaded = files.upload
+df = pd.read_csv('grade.csv')
 df['percentage'] = (df['score_made'] / df['max_score']) * 100
 finished_work = df.dropna(subset=['score_made'])
 upcoming = df[df['score_made'].isna()]
 current_wieghted_score = (finished_work['percentage'] *finished_work['weight']).sum
-finished_work_weight = finished_work['weight'].sum
-upcoming_weight = upcoming['weight'].sum
+finished_work_weight = finished_work['weight'].sum()
+upcoming_weight = upcoming['weight'].sum()
 
 current_grade = current_wieghted_score / finished_work_weight
 print(f"current grade: {current_grade:.2f}%")
 print(f"weight remaining: {upcoming_weight * 100:.0f}%")
+
+
+for target in range(70,80,90,100):
+  if  upcoming_weight  > 0:
+      needed_avg = (target - current_weighted_score) / upcoming_weight
+      if  needed_avg  <= 0:
+        print(f" to get a {target}%: your grade is locked in")
+      elif needed_avg  > 100:
+        print(f" to get a {target}%: not possible unless  you do more work ({needed_avg}:.2f)% needed")
+      else:
+        print(f" to get a {target}%: your need  {needed_avg:.2f}% on the remaining work.")
 
 
 
